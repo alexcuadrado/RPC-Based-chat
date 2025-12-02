@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+import "google/protobuf/empty.proto";
+
+package chat;
+
+service Greeter {
+    rpc sendMessage (Message) returns (google.protobuf.Empty) {}
+    rpc receiveMessages (google.protobuf.Empty) returns (stream Message) {}
+}
+
+message Message {
+    string content = 1;
+}
